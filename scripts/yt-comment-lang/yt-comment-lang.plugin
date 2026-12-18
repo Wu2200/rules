@@ -1,0 +1,15 @@
+#!name=YouTube 评论翻译锁定语言
+#!desc=拦截 YouTube 评论翻译请求并将目标语言强制替换为指定语言
+
+[Argument]
+targetLang = input, "zh-CN", tag = 目标语言, desc = 填写 Google 语言代码例如 zh-CN 或 zh-TW 或 en
+debug = switch, false, tag = 调试日志, desc = 开启后可在 Loon 日志查看拦截结果
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Script]
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/comment\/perform_comment_action script-path=https://raw.githubusercontent.com/Wu2200/rules/main/scripts/yt-comment-lang/yt-comment-lang.js, requires-body=true, binary-body-mode=true, timeout=10, tag=YouTube评论翻译锁定语言, argument=[{targetLang},{debug}]
+
+[MITM]
+hostname = youtubei.googleapis.com

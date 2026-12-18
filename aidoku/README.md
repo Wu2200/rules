@@ -5,7 +5,7 @@
 在 Aidoku 的 **设置 -> 来源列表** 中添加以下订阅链接：
 
 ```
-https://raw.githubusercontent.com/Wu2200/quanx/main/aidoku/index.json
+https://raw.githubusercontent.com/Wu2200/rules/main/aidoku/index.json
 ```
 
 ## 说明
