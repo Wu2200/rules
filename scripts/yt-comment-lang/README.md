@@ -9,7 +9,7 @@
 ## Quantumult X 订阅
 在 `[rewrite_remote]` 中添加（或在 UI「重写 -> 引用」中添加）：
 ```ini
-https://raw.githubusercontent.com/Wu2200/quanx/main/yt-comment-lang/yt-comment-lang.snippet, tag=YouTube 评论翻译锁定中文, enabled=true
+https://raw.githubusercontent.com/Wu2200/rules/main/scripts/yt-comment-lang/yt-comment-lang.snippet, tag=YouTube 评论翻译锁定中文, enabled=true
 ```
 若客户端走 QUIC（UDP 443）导致未命中脚本，请在 `[general]` 中加上：
 ```ini
@@ -19,6 +19,6 @@ udp_drop_list = 443
 ## Loon 插件订阅
 在 Loon「插件 -> 新增」中添加订阅链接：
 ```text
-https://raw.githubusercontent.com/Wu2200/quanx/main/yt-comment-lang/yt-comment-lang.plugin
+https://raw.githubusercontent.com/Wu2200/rules/main/scripts/yt-comment-lang/yt-comment-lang.plugin
 ```
 可在插件参数中直接修改 `targetLang`（默认 `zh-CN`）或开启 `debug` 查看日志。

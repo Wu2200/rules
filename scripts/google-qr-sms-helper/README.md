@@ -12,6 +12,6 @@
 1. 确保 Quantumult X 已开启 **MitM** 并信任根证书，且 `hostname` 中包含 `accounts.google.com, console.cloud.google.com`（通过下方远程重写导入会自动带入）。
 2. 在 Quantumult X 配置文件的 `[rewrite_remote]` 中添加（或在 UI「重写 -> 引用」中添加）：
    ```ini
-   https://raw.githubusercontent.com/Wu2200/quanx/main/google-qr-sms-helper/google-qr-sms-helper.snippet, tag=Google QR 降级短信助手, enabled=true
+   https://raw.githubusercontent.com/Wu2200/rules/main/scripts/google-qr-sms-helper/google-qr-sms-helper.snippet, tag=Google QR 降级短信助手, enabled=true
    ```
 3. 在 Safari 打开 `https://console.cloud.google.com/`（如未看到右上角终端图标 `[>_]`，请在地址栏菜单切换为**请求桌面网站**），点击终端图标唤出 `Verify` 弹窗并进入二维码验证页，随后点击右下角悬浮面板中的「一键降级到短信选择框」。
