@@ -1,14 +1,11 @@
 #!name=GitHub iOS 16 兼容修复
-#!desc=为 iOS 16 WebKit (Safari 等) 自动注入 GitHub 所需现代 JS API、Popover API/:popover-open 与 CSS light-dark() 补丁（自动拉取并缓存 latest compat_polyfill.js）
+#!desc=为 iOS 16 WebKit (Safari 等) 自动注入 GitHub 所需现代 JS API、Popover API/:popover-open 与 CSS light-dark() 补丁
 #!author=Wu2200
 #!homepage=https://github.com/Wu2200/rules
 
-[Argument]
-cacheMinutes = input, "360", tag = 补丁缓存时间(分钟), desc = 默认 360 分钟（6小时）自动更新一次，填 0 表示每次刷新都拉取最新
-debug = switch, false, tag = 调试日志, desc = 开启后可在 Loon 日志查看注入与缓存状态
-
 [Script]
-http-response ^https:\/\/([a-zA-Z0-9-]+\.)?github\.com(\/|$) script-path=https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js, requires-body=true, timeout=10, tag=GitHub iOS16 兼容修复, argument=[{cacheMinutes},{debug}]
+http-response ^https?:\/\/([^\/]+\.)?github\.com\/ script-path=https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js, requires-body=true, timeout=10, tag=GitHub iOS16 兼容修复
+http-response ^https?:\/\/github\.githubassets\.com\/assets\/(rolldown-runtime|high-contrast-cookie)-[^\/]+\.js script-path=https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js, requires-body=true, timeout=10, tag=GitHub iOS16 模块兜底
 
 [MITM]
-hostname = github.com, *.github.com
+hostname = github.com, *.github.com, github.githubassets.com

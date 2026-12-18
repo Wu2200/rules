@@ -1,4 +1,5 @@
-hostname = github.com, *.github.com
+hostname = github.com, *.github.com, github.githubassets.com
 
-^https:\/\/([a-zA-Z0-9-]+\.)?github\.com(\/|$) url script-response-header https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat-header.js
-^https:\/\/([a-zA-Z0-9-]+\.)?github\.com(\/|$) url script-response-body https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js
+^https?:\/\/([^\/]+\.)?github\.com\/ url script-response-header https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat-header.js
+^https?:\/\/([^\/]+\.)?github\.com\/ url script-response-body https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js
+^https?:\/\/github\.githubassets\.com\/assets\/(rolldown-runtime|high-contrast-cookie)-[^\/]+\.js url script-response-body https://raw.githubusercontent.com/Wu2200/rules/main/scripts/github-ios16-compat/github-ios16-compat.js
